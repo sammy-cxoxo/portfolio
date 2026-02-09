@@ -1,0 +1,547 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Theme variables ── */
+:root {
+  /* Core palette (space-separated RGB for Tailwind alpha support) */
+  --color-background: 248 248 250;
+  --color-foreground: 26 26 46;
+  --color-muted: 107 107 128;
+  --color-accent: 124 58 237;
+  --color-accent-light: 139 92 246;
+  --color-accent-dark: 109 40 217;
+
+  /* Glass surfaces */
+  --glass-bg-start: rgba(0, 0, 0, 0.03);
+  --glass-bg-end: rgba(0, 0, 0, 0.01);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-border-top: rgba(0, 0, 0, 0.08);
+  --glass-inset: rgba(0, 0, 0, 0.03);
+  --glass-shadow-1: rgba(0, 0, 0, 0.06);
+  --glass-shadow-2: rgba(0, 0, 0, 0.04);
+
+  /* Glass hover */
+  --glass-hover-border: rgba(0, 0, 0, 0.1);
+  --glass-hover-border-top: rgba(0, 0, 0, 0.12);
+  --glass-hover-inset: rgba(0, 0, 0, 0.04);
+  --glass-hover-shadow-1: rgba(0, 0, 0, 0.1);
+  --glass-hover-shadow-2: rgba(0, 0, 0, 0.06);
+  --glass-hover-accent-ring: rgba(124, 58, 237, 0.06);
+
+  /* Separators & tags */
+  --separator-border: rgba(0, 0, 0, 0.06);
+  --separator-border-subtle: rgba(0, 0, 0, 0.04);
+  --tag-bg: rgba(0, 0, 0, 0.04);
+  --dot-bg: rgba(0, 0, 0, 0.06);
+
+  /* Navbar */
+  --navbar-bg: rgba(248, 248, 250, 0.8);
+  --navbar-border: rgba(0, 0, 0, 0.06);
+  --navbar-shadow: rgba(0, 0, 0, 0.04);
+  --navbar-inset: rgba(0, 0, 0, 0.02);
+  --mobile-menu-bg: rgba(248, 248, 250, 0.95);
+
+  /* Body ambient */
+  --ambient-1: rgba(124, 58, 237, 0.05);
+  --ambient-2: rgba(99, 102, 241, 0.03);
+  --ambient-3: rgba(124, 58, 237, 0.02);
+  --dot-grid: rgba(0, 0, 0, 0.04);
+
+  /* Hero */
+  --hero-orb-1: rgba(124, 58, 237, 0.08);
+  --hero-orb-2: rgba(99, 102, 241, 0.06);
+
+  /* Matrix */
+  --matrix-1a: rgba(124, 58, 237, 0.5);
+  --matrix-1b: rgba(124, 58, 237, 0.2);
+  --matrix-1c: rgba(124, 58, 237, 0.35);
+  --matrix-1d: rgba(124, 58, 237, 0.12);
+  --matrix-2a: rgba(99, 102, 241, 0.4);
+  --matrix-2b: rgba(99, 102, 241, 0.15);
+  --matrix-2c: rgba(99, 102, 241, 0.3);
+  --matrix-2d: rgba(99, 102, 241, 0.08);
+  --matrix-opacity-1: 0.05;
+  --matrix-opacity-2: 0.035;
+
+  /* Misc */
+  --scrollbar-thumb: rgba(0, 0, 0, 0.12);
+  --scrollbar-thumb-hover: rgba(0, 0, 0, 0.20);
+  --selection-bg: rgba(124, 58, 237, 0.2);
+  --selection-text: #1a1a2e;
+  --focus-ring: rgb(124, 58, 237);
+  --typewriter-cursor: rgba(124, 58, 237, 0.7);
+  --cta-accent-shadow: rgba(124, 58, 237, 0.15);
+  --cta-dark-shadow: rgba(0, 0, 0, 0.10);
+  --terminal-glow: rgba(124, 58, 237, 0.03);
+  --terminal-shadow: rgba(0, 0, 0, 0.08);
+  --timeline-accent: rgba(124, 58, 237, 0.15);
+  --timeline-fade: rgba(0, 0, 0, 0.04);
+  --checkmark: rgba(16, 185, 129, 0.7);
+  --scroll-border: rgba(0, 0, 0, 0.1);
+  --scroll-dot: rgba(0, 0, 0, 0.2);
+  --noise-blend: multiply;
+}
+
+.dark {
+  --color-background: 6 6 14;
+  --color-foreground: 228 228 231;
+  --color-muted: 161 161 170;
+  --color-accent: 139 92 246;
+  --color-accent-light: 167 139 250;
+  --color-accent-dark: 124 58 237;
+
+  --glass-bg-start: rgba(255, 255, 255, 0.055);
+  --glass-bg-end: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-border-top: rgba(255, 255, 255, 0.1);
+  --glass-inset: rgba(255, 255, 255, 0.05);
+  --glass-shadow-1: rgba(0, 0, 0, 0.12);
+  --glass-shadow-2: rgba(0, 0, 0, 0.08);
+
+  --glass-hover-border: rgba(255, 255, 255, 0.1);
+  --glass-hover-border-top: rgba(255, 255, 255, 0.15);
+  --glass-hover-inset: rgba(255, 255, 255, 0.07);
+  --glass-hover-shadow-1: rgba(0, 0, 0, 0.18);
+  --glass-hover-shadow-2: rgba(0, 0, 0, 0.1);
+  --glass-hover-accent-ring: rgba(139, 92, 246, 0.03);
+
+  --separator-border: rgba(255, 255, 255, 0.04);
+  --separator-border-subtle: rgba(255, 255, 255, 0.03);
+  --tag-bg: rgba(255, 255, 255, 0.03);
+  --dot-bg: rgba(255, 255, 255, 0.06);
+
+  --navbar-bg: rgba(6, 6, 14, 0.7);
+  --navbar-border: rgba(255, 255, 255, 0.05);
+  --navbar-shadow: rgba(0, 0, 0, 0.15);
+  --navbar-inset: rgba(255, 255, 255, 0.03);
+  --mobile-menu-bg: rgba(6, 6, 14, 0.92);
+
+  --ambient-1: rgba(139, 92, 246, 0.07);
+  --ambient-2: rgba(99, 102, 241, 0.04);
+  --ambient-3: rgba(139, 92, 246, 0.025);
+  --dot-grid: rgba(255, 255, 255, 0.03);
+
+  --hero-orb-1: rgba(139, 92, 246, 0.13);
+  --hero-orb-2: rgba(99, 102, 241, 0.09);
+
+  --matrix-1a: rgba(139, 92, 246, 0.5);
+  --matrix-1b: rgba(139, 92, 246, 0.2);
+  --matrix-1c: rgba(139, 92, 246, 0.35);
+  --matrix-1d: rgba(139, 92, 246, 0.12);
+  --matrix-2a: rgba(99, 102, 241, 0.4);
+  --matrix-2b: rgba(99, 102, 241, 0.15);
+  --matrix-2c: rgba(99, 102, 241, 0.3);
+  --matrix-2d: rgba(99, 102, 241, 0.08);
+  --matrix-opacity-1: 0.07;
+  --matrix-opacity-2: 0.05;
+
+  --scrollbar-thumb: rgba(255, 255, 255, 0.08);
+  --scrollbar-thumb-hover: rgba(255, 255, 255, 0.14);
+  --selection-bg: rgba(139, 92, 246, 0.3);
+  --selection-text: #fff;
+  --focus-ring: rgb(139, 92, 246);
+  --typewriter-cursor: rgba(139, 92, 246, 0.7);
+  --cta-accent-shadow: rgba(139, 92, 246, 0.2);
+  --cta-dark-shadow: rgba(0, 0, 0, 0.15);
+  --terminal-glow: rgba(139, 92, 246, 0.05);
+  --terminal-shadow: rgba(0, 0, 0, 0.12);
+  --timeline-accent: rgba(139, 92, 246, 0.15);
+  --timeline-fade: rgba(255, 255, 255, 0.04);
+  --checkmark: rgba(52, 211, 153, 0.5);
+  --scroll-border: rgba(255, 255, 255, 0.1);
+  --scroll-dot: rgba(255, 255, 255, 0.3);
+  --noise-blend: overlay;
+}
+
+/* ── Theme transition (applied briefly on toggle) ── */
+html.transitioning,
+html.transitioning *,
+html.transitioning *::before,
+html.transitioning *::after {
+  transition: background-color 200ms ease, color 200ms ease, border-color 200ms ease, box-shadow 200ms ease !important;
+}
+
+*,
+*::before,
+*::after {
+  scroll-behavior: smooth;
+}
+
+.nav-shadow {
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+body {
+  color: rgb(var(--color-foreground));
+  background: rgb(var(--color-background));
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Layered ambient light — warm/cool orbs for spatial depth */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+body::before {
+  background:
+    radial-gradient(
+      ellipse 70% 50% at 50% -10%,
+      var(--ambient-1) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 40% 40% at 85% 60%,
+      var(--ambient-2) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 50% 50% at 10% 80%,
+      var(--ambient-3) 0%,
+      transparent 50%
+    );
+}
+
+/* Subtle dot grid — fades via mask so it only appears near the top */
+body::after {
+  background-image: radial-gradient(
+    var(--dot-grid) 1px,
+    transparent 1px
+  );
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 60% 50% at 50% 30%, black 20%, transparent 70%);
+  -webkit-mask-image: radial-gradient(ellipse 60% 50% at 50% 30%, black 20%, transparent 70%);
+}
+
+::selection {
+  background: var(--selection-bg);
+  color: var(--selection-text);
+}
+
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Glass panel ──
+   Realistic layered glass: directional border, inner highlight,
+   noise grain, multi-layer shadow. */
+
+.glass-panel {
+  position: relative;
+  background: linear-gradient(
+    160deg,
+    var(--glass-bg-start) 0%,
+    var(--glass-bg-end) 100%
+  );
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid var(--glass-border);
+  border-top-color: var(--glass-border-top);
+  box-shadow:
+    inset 0 1px 0 var(--glass-inset),
+    0 4px 24px var(--glass-shadow-1),
+    0 1px 3px var(--glass-shadow-2);
+}
+
+/* Noise grain overlay */
+.glass-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.30;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+  mix-blend-mode: var(--noise-blend);
+}
+
+.glass-panel-hover {
+  transition: border-color 200ms ease, box-shadow 200ms ease, background 200ms ease;
+}
+
+.glass-panel-hover:hover {
+  border-color: var(--glass-hover-border);
+  border-top-color: var(--glass-hover-border-top);
+  box-shadow:
+    inset 0 1px 0 var(--glass-hover-inset),
+    0 8px 40px var(--glass-hover-shadow-1),
+    0 2px 8px var(--glass-hover-shadow-2),
+    0 0 0 1px var(--glass-hover-accent-ring);
+}
+
+/* ── Hero animated background ──
+   Slow-drifting gradient orbs, faint matrix streaks,
+   subtle noise shimmer, CSS typewriter. */
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-bg::before,
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  will-change: transform;
+}
+
+.hero-bg::before {
+  width: clamp(300px, 50vw, 650px);
+  height: clamp(200px, 35vw, 450px);
+  top: 8%;
+  left: 20%;
+  background: radial-gradient(
+    ellipse at center,
+    var(--hero-orb-1) 0%,
+    transparent 70%
+  );
+  animation: orb-1 22s ease-in-out infinite alternate;
+}
+
+.hero-bg::after {
+  width: clamp(200px, 30vw, 400px);
+  height: clamp(200px, 30vw, 400px);
+  top: 30%;
+  right: 10%;
+  background: radial-gradient(
+    circle at center,
+    var(--hero-orb-2) 0%,
+    transparent 65%
+  );
+  animation: orb-2 28s ease-in-out infinite alternate;
+}
+
+@keyframes orb-1 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(40px, -25px) scale(1.06); }
+  100% { transform: translate(-20px, 15px) scale(0.96); }
+}
+
+@keyframes orb-2 {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-35px, 20px) scale(1.08); }
+  100% { transform: translate(25px, -15px) scale(0.94); }
+}
+
+/* Matrix-inspired vertical streaks — faint dashed columns behind content */
+.hero-matrix {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 50%,
+    black 10%,
+    transparent 70%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse 80% 60% at 50% 50%,
+    black 10%,
+    transparent 70%
+  );
+}
+
+.hero-matrix::before,
+.hero-matrix::after {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 300%;
+}
+
+.hero-matrix::before {
+  opacity: var(--matrix-opacity-1);
+  filter: blur(0.5px);
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--matrix-1a) 0px,
+    var(--matrix-1b) 4px,
+    transparent 4px,
+    transparent 16px,
+    var(--matrix-1c) 16px,
+    var(--matrix-1d) 19px,
+    transparent 19px,
+    transparent 36px
+  );
+  mask-image: repeating-linear-gradient(
+    90deg,
+    black 0px, black 1px,
+    transparent 1px, transparent 58px,
+    black 58px, black 59px,
+    transparent 59px, transparent 137px,
+    black 137px, black 138px,
+    transparent 138px, transparent 200px
+  );
+  -webkit-mask-image: repeating-linear-gradient(
+    90deg,
+    black 0px, black 1px,
+    transparent 1px, transparent 58px,
+    black 58px, black 59px,
+    transparent 59px, transparent 137px,
+    black 137px, black 138px,
+    transparent 138px, transparent 200px
+  );
+  animation: matrix-fall 20s linear infinite;
+}
+
+.hero-matrix::after {
+  opacity: var(--matrix-opacity-2);
+  filter: blur(0.8px);
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--matrix-2a) 0px,
+    var(--matrix-2b) 3px,
+    transparent 3px,
+    transparent 20px,
+    var(--matrix-2c) 20px,
+    var(--matrix-2d) 22px,
+    transparent 22px,
+    transparent 42px
+  );
+  mask-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 32px,
+    black 32px, black 33px,
+    transparent 33px, transparent 98px,
+    black 98px, black 99px,
+    transparent 99px, transparent 172px,
+    black 172px, black 173px,
+    transparent 173px, transparent 230px
+  );
+  -webkit-mask-image: repeating-linear-gradient(
+    90deg,
+    transparent 0px, transparent 32px,
+    black 32px, black 33px,
+    transparent 33px, transparent 98px,
+    black 98px, black 99px,
+    transparent 99px, transparent 172px,
+    black 172px, black 173px,
+    transparent 173px, transparent 230px
+  );
+  animation: matrix-fall 28s linear infinite;
+}
+
+@keyframes matrix-fall {
+  from { transform: translateY(-33.33%); }
+  to   { transform: translateY(0); }
+}
+
+/* Subtle animated noise for hero */
+.hero-noise {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: var(--noise-blend);
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: noise-shift 8s steps(5) infinite;
+}
+
+@keyframes noise-shift {
+  0%   { background-position: 0 0; }
+  20%  { background-position: 100px 50px; }
+  40%  { background-position: -50px 100px; }
+  60%  { background-position: 75px -25px; }
+  80%  { background-position: -25px 75px; }
+  100% { background-position: 0 0; }
+}
+
+/* Hero name — gradient text */
+.hero-name-gradient {
+  background: linear-gradient(135deg, #7c3aed 0%, #a855f7 30%, #d946ef 60%, #db2777 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Typewriter cursor — blinking caret for cycling typewriter */
+.typewriter-cursor {
+  border-right: 2px solid var(--typewriter-cursor);
+  padding-right: 1px;
+  animation: caret-blink 0.53s step-end infinite;
+}
+
+@keyframes caret-blink {
+  50% { border-color: transparent; }
+}
+
+/* Terminal caret — thin vertical bar (theme-independent) */
+.terminal-caret::after {
+  content: "";
+  display: inline-block;
+  width: 1.5px;
+  height: 1.15em;
+  background: #98989d;
+  animation: terminal-blink 1s step-end infinite;
+  margin-left: 1px;
+  vertical-align: text-bottom;
+}
+
+@keyframes terminal-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .border-separator {
+    border-color: var(--separator-border);
+  }
+  .border-separator-subtle {
+    border-color: var(--separator-border-subtle);
+  }
+  .bg-tag {
+    background-color: var(--tag-bg);
+  }
+  .bg-dot {
+    background-color: var(--dot-bg);
+  }
+}
