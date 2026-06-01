@@ -297,7 +297,7 @@ export const blogPosts: BlogPost[] = [
     readTime: "1 min read",
     tags: ["Personal", "Web Dev"],
     excerpt:
-      "The first post on my portfolio sit: why I built it and what I'm exploring.",
+      "The first post on my portfolio site: why I built it and what I'm exploring.",
     content: [
       {
         type: "paragraph",

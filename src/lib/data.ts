@@ -13,7 +13,7 @@ export const siteConfig = {
     "from data poisoning to production security",
     "ai safety · anomaly detection · ml ops",
   ],
-  email: "sc2363@scarletmail.rutgers.edu",
+  email: "samriddhi.c@gmail.com",
   socials: {
     github: "https://github.com/samriddhi-chowdhury",
     linkedin: "https://linkedin.com/in/samriddhi-chowdhury",
@@ -108,8 +108,8 @@ export const experiences: Experience[] = [
 ];
 
 export const education = {
-  school: "Rutgers University",
-  location: "New Brunswick, NJ",
+  school: "Princeton University",
+  location: "Princeton, NJ",
   degree: "Bachelor of Science in Computer Science",
   gpa: "3.83",
   period: "Aug 2022 — Dec 2026",

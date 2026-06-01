@@ -104,7 +104,7 @@ export function Hero() {
           transition={{ duration: 0.7, ease: "easeOut", delay: 0.3 }}
           className="hidden lg:flex justify-center"
         >
-          <div className="relative w-[52rem] h-[52rem] xl:w-[64rem] xl:h64rem]">
+          <div className="relative w-[52rem] h-[52rem] xl:w-[64rem] xl:h-[64rem]">
             <Image
               src="/profile.png"
               alt="Samriddhi Chowdhury"
