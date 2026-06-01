@@ -52,18 +52,6 @@
   --hero-orb-1: rgba(124, 58, 237, 0.08);
   --hero-orb-2: rgba(99, 102, 241, 0.06);
 
-  /* Matrix */
-  --matrix-1a: rgba(124, 58, 237, 0.5);
-  --matrix-1b: rgba(124, 58, 237, 0.2);
-  --matrix-1c: rgba(124, 58, 237, 0.35);
-  --matrix-1d: rgba(124, 58, 237, 0.12);
-  --matrix-2a: rgba(99, 102, 241, 0.4);
-  --matrix-2b: rgba(99, 102, 241, 0.15);
-  --matrix-2c: rgba(99, 102, 241, 0.3);
-  --matrix-2d: rgba(99, 102, 241, 0.08);
-  --matrix-opacity-1: 0.05;
-  --matrix-opacity-2: 0.035;
-
   /* Misc */
   --scrollbar-thumb: rgba(0, 0, 0, 0.12);
   --scrollbar-thumb-hover: rgba(0, 0, 0, 0.20);
@@ -124,17 +112,6 @@
 
   --hero-orb-1: rgba(139, 92, 246, 0.13);
   --hero-orb-2: rgba(99, 102, 241, 0.09);
-
-  --matrix-1a: rgba(139, 92, 246, 0.5);
-  --matrix-1b: rgba(139, 92, 246, 0.2);
-  --matrix-1c: rgba(139, 92, 246, 0.35);
-  --matrix-1d: rgba(139, 92, 246, 0.12);
-  --matrix-2a: rgba(99, 102, 241, 0.4);
-  --matrix-2b: rgba(99, 102, 241, 0.15);
-  --matrix-2c: rgba(99, 102, 241, 0.3);
-  --matrix-2d: rgba(99, 102, 241, 0.08);
-  --matrix-opacity-1: 0.07;
-  --matrix-opacity-2: 0.05;
 
   --scrollbar-thumb: rgba(255, 255, 255, 0.08);
   --scrollbar-thumb-hover: rgba(255, 255, 255, 0.14);
@@ -293,8 +270,7 @@ body::after {
 }
 
 /* ── Hero animated background ──
-   Slow-drifting gradient orbs, faint matrix streaks,
-   subtle noise shimmer, CSS typewriter. */
+   Slow-drifting gradient orbs, CSS typewriter. */
 
 .hero-bg {
   position: absolute;
@@ -351,134 +327,6 @@ body::after {
   100% { transform: translate(25px, -15px) scale(0.94); }
 }
 
-/* Matrix-inspired vertical streaks — faint dashed columns behind content */
-.hero-matrix {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  overflow: hidden;
-  mask-image: radial-gradient(
-    ellipse 80% 60% at 50% 50%,
-    black 10%,
-    transparent 70%
-  );
-  -webkit-mask-image: radial-gradient(
-    ellipse 80% 60% at 50% 50%,
-    black 10%,
-    transparent 70%
-  );
-}
-
-.hero-matrix::before,
-.hero-matrix::after {
-  content: "";
-  position: absolute;
-  top: -100%;
-  left: 0;
-  width: 100%;
-  height: 300%;
-}
-
-.hero-matrix::before {
-  opacity: var(--matrix-opacity-1);
-  filter: blur(0.5px);
-  background-image: repeating-linear-gradient(
-    180deg,
-    var(--matrix-1a) 0px,
-    var(--matrix-1b) 4px,
-    transparent 4px,
-    transparent 16px,
-    var(--matrix-1c) 16px,
-    var(--matrix-1d) 19px,
-    transparent 19px,
-    transparent 36px
-  );
-  mask-image: repeating-linear-gradient(
-    90deg,
-    black 0px, black 1px,
-    transparent 1px, transparent 58px,
-    black 58px, black 59px,
-    transparent 59px, transparent 137px,
-    black 137px, black 138px,
-    transparent 138px, transparent 200px
-  );
-  -webkit-mask-image: repeating-linear-gradient(
-    90deg,
-    black 0px, black 1px,
-    transparent 1px, transparent 58px,
-    black 58px, black 59px,
-    transparent 59px, transparent 137px,
-    black 137px, black 138px,
-    transparent 138px, transparent 200px
-  );
-  animation: matrix-fall 20s linear infinite;
-}
-
-.hero-matrix::after {
-  opacity: var(--matrix-opacity-2);
-  filter: blur(0.8px);
-  background-image: repeating-linear-gradient(
-    180deg,
-    var(--matrix-2a) 0px,
-    var(--matrix-2b) 3px,
-    transparent 3px,
-    transparent 20px,
-    var(--matrix-2c) 20px,
-    var(--matrix-2d) 22px,
-    transparent 22px,
-    transparent 42px
-  );
-  mask-image: repeating-linear-gradient(
-    90deg,
-    transparent 0px, transparent 32px,
-    black 32px, black 33px,
-    transparent 33px, transparent 98px,
-    black 98px, black 99px,
-    transparent 99px, transparent 172px,
-    black 172px, black 173px,
-    transparent 173px, transparent 230px
-  );
-  -webkit-mask-image: repeating-linear-gradient(
-    90deg,
-    transparent 0px, transparent 32px,
-    black 32px, black 33px,
-    transparent 33px, transparent 98px,
-    black 98px, black 99px,
-    transparent 99px, transparent 172px,
-    black 172px, black 173px,
-    transparent 173px, transparent 230px
-  );
-  animation: matrix-fall 28s linear infinite;
-}
-
-@keyframes matrix-fall {
-  from { transform: translateY(-33.33%); }
-  to   { transform: translateY(0); }
-}
-
-/* Subtle animated noise for hero */
-.hero-noise {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  opacity: 0.35;
-  mix-blend-mode: var(--noise-blend);
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-  background-size: 200px 200px;
-  animation: noise-shift 8s steps(5) infinite;
-}
-
-@keyframes noise-shift {
-  0%   { background-position: 0 0; }
-  20%  { background-position: 100px 50px; }
-  40%  { background-position: -50px 100px; }
-  60%  { background-position: 75px -25px; }
-  80%  { background-position: -25px 75px; }
-  100% { background-position: 0 0; }
-}
-
 /* Hero name — gradient text */
 .hero-name-gradient {
   background: linear-gradient(135deg, #7c3aed 0%, #a855f7 30%, #d946ef 60%, #db2777 100%);
@@ -513,6 +361,72 @@ body::after {
 @keyframes terminal-blink {
   0%, 100% { opacity: 1; }
   50% { opacity: 0; }
+}
+
+/* Scroll-reveal — used by MotionSection */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+  will-change: opacity, transform;
+}
+.reveal-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Stagger — used by StaggerContainer / StaggerItem */
+.stagger-item {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 500ms ease-out, transform 500ms ease-out;
+  will-change: opacity, transform;
+}
+.stagger-in .stagger-item {
+  opacity: 1;
+  transform: translateY(0);
+}
+.stagger-in .stagger-item:nth-child(1) { transition-delay: 0s; }
+.stagger-in .stagger-item:nth-child(2) { transition-delay: 0.1s; }
+.stagger-in .stagger-item:nth-child(3) { transition-delay: 0.2s; }
+.stagger-in .stagger-item:nth-child(4) { transition-delay: 0.3s; }
+.stagger-in .stagger-item:nth-child(5) { transition-delay: 0.4s; }
+.stagger-in .stagger-item:nth-child(6) { transition-delay: 0.5s; }
+.stagger-in .stagger-item:nth-child(n+7) { transition-delay: 0.6s; }
+
+/* Hero entry — staggered fade/slide-up on mount */
+.hero-enter {
+  opacity: 0;
+  animation: hero-enter 600ms ease-out forwards;
+}
+@keyframes hero-enter {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-fade {
+  opacity: 0;
+  animation: hero-fade 600ms ease-out forwards;
+}
+@keyframes hero-fade {
+  to { opacity: 1; }
+}
+
+/* Scroll indicator — gentle bounce */
+.scroll-indicator {
+  animation: scroll-bounce 2.5s ease-in-out infinite;
+}
+@keyframes scroll-bounce {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(6px); }
+}
+
+/* Mobile menu enter — used in navbar */
+.mobile-menu-enter {
+  animation: mobile-menu-enter 200ms ease-out;
+}
+@keyframes mobile-menu-enter {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
 }
 
 /* Reduced motion */

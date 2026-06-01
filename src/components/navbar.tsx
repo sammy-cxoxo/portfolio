@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import { navLinks, siteConfig } from "@/lib/data";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -117,37 +116,31 @@ export function Navbar() {
       </nav>
 
       {/* Mobile menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.2 }}
-            className="md:hidden absolute inset-x-0 top-16"
-            style={{
-              background: "var(--mobile-menu-bg)",
-              backdropFilter: "blur(24px) saturate(1.4)",
-              WebkitBackdropFilter: "blur(24px) saturate(1.4)",
-              borderBottom: "1px solid var(--navbar-border)",
-            }}
-          >
-            <ul className="flex flex-col px-6 py-4 gap-1">
-              {navLinks.map((link) => (
-                <li key={link.href}>
-                  <Link
-                    href={resolveHref(link.href)}
-                    onClick={() => setMobileOpen(false)}
-                    className="block px-4 py-3 text-muted/70 transition-colors duration-200 hover:text-foreground rounded-lg"
-                  >
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {mobileOpen && (
+        <div
+          className="md:hidden absolute inset-x-0 top-16 mobile-menu-enter"
+          style={{
+            background: "var(--mobile-menu-bg)",
+            backdropFilter: "blur(24px) saturate(1.4)",
+            WebkitBackdropFilter: "blur(24px) saturate(1.4)",
+            borderBottom: "1px solid var(--navbar-border)",
+          }}
+        >
+          <ul className="flex flex-col px-6 py-4 gap-1">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={resolveHref(link.href)}
+                  onClick={() => setMobileOpen(false)}
+                  className="block px-4 py-3 text-muted/70 transition-colors duration-200 hover:text-foreground rounded-lg"
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
     </header>
   );
 }
